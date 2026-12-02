@@ -1,0 +1,24 @@
+{
+  "name": "agenda-de-tarefas-diarias",
+  "version": "1.0.0",
+  "description": "",
+  "main": "Index js.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ruan-Felix/Agenda-de-tarefas-diarias.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Ruan-Felix/Agenda-de-tarefas-diarias/issues"
+  },
+  "homepage": "https://github.com/Ruan-Felix/Agenda-de-tarefas-diarias#readme",
+  "dependencies": {
+    "prompt-sync": "^4.2.0"
+  }
+}
