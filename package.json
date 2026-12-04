@@ -1,8 +1,12 @@
 {
+  "dependencies": {
+    "prompt-sync": "^4.2.0"
+  },
   "name": "agenda-de-tarefas-diarias",
   "version": "1.0.0",
   "description": "",
-  "main": "Index js.js",
+  "main": "Index.js",
+  "devDependencies": {},
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
@@ -17,8 +21,5 @@
   "bugs": {
     "url": "https://github.com/Ruan-Felix/Agenda-de-tarefas-diarias/issues"
   },
-  "homepage": "https://github.com/Ruan-Felix/Agenda-de-tarefas-diarias#readme",
-  "dependencies": {
-    "prompt-sync": "^4.2.0"
-  }
+  "homepage": "https://github.com/Ruan-Felix/Agenda-de-tarefas-diarias#readme"
 }
