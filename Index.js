@@ -42,7 +42,7 @@ function removerTarefa() {
 }
 
 do {
-    console.log("\n===== AGENDA DE TAREFAS =====")
+    console.log("===== AGENDA DE TAREFAS =====")
     console.log("1 - Adicionar tarefa")
     console.log("2 - Listar tarefas")
     console.log("3 - Remover tarefa")
