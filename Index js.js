@@ -3,55 +3,46 @@ const prompt = require('prompt-sync')()
 let tarefas = []
 let opcao = ''
 
-function adicionarTarefa() {
-    const descricao = prompt('Digite a descrição da tarefa: ')
-    const horario = prompt('Digite o horário (ex: 14:00): ')
-    tarefas.push({ descricao: descricao, horario: horario })
-    console.log('Tarefa agendada!')
-}
-
-const listarTarefas = () => {
-    if (tarefas.length === 0) {
-        console.log('Nenhuma tarefa agendada.')
-    } else {
-        console.log('\n--- Tarefas do Dia ---')
-        let i = 0
-        while (i < tarefas.length) {
-            console.log(`${i + 1}. [${tarefas[i].horario}] ${tarefas[i].descricao}`)
-            i++
-        }
+function adicionar() {
+    let t = prompt('Digite a tarefa: ')
+    let i = 0
+    while (tarefas[i] !== undefined) {
+        i++
     }
+    tarefas[i] = t
+    console.log('Salvo')
 }
 
-const removerTarefa = () => {
-    listarTarefas()
-    if (tarefas.length > 0) {
-        const indice = Number(prompt('Digite o número da tarefa para remover: ')) - 1
-        if (indice >= 0 && indice < tarefas.length) {
-            tarefas.splice(indice, 1)
-            console.log('Tarefa removida!')
-        } else {
-            console.log('Número inválido.')
-        }
+const listar = () => {
+    let tamanho = 0
+    while (tarefas[tamanho] !== undefined) {
+        tamanho++
+    }
+
+    for (let i = 0; i < tamanho; i++) {
+        console.log((i + 1) + ' - ' + tarefas[i])
     }
 }
 
 do {
-    console.log('\n1 - Adicionar tarefa')
-    console.log('2 - Listar tarefas')
-    console.log('3 - Remover tarefa')
-    console.log('4 - Sair')
-    opcao = prompt('Escolha uma opção: ')
+    console.log('1 - Adicionar')
+    console.log('2 - Listar')
+    console.log('3 - Sair')
+    opcao = prompt('Escolha: ')
 
     if (opcao === '1') {
-        adicionarTarefa()
-    } else if (opcao === '2') {
-        listarTarefas()
-    } else if (opcao === '3') {
-        removerTarefa()
-    } else if (opcao === '4') {
-        console.log('Encerrando o sistema...')
+        adicionar()
     } else {
-        console.log('Opção inválida!')
+        if (opcao === '2') {
+            listar()
+        } else {
+            if (opcao === '3') {
+                console.log('Saindo')
+            } else {
+                console.log('Erro')
+            }
+        }
     }
-} while (opcao !== '4')
+} while (opcao !== '3')
+
+console.log('Fim do programa')
