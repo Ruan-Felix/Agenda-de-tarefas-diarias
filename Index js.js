@@ -1,66 +1,68 @@
-const prompt = require('prompt-sync')()
 
-let tarefa = " "
-let tarefa1 = " "
-let tarefa2 = " "
-let tarefa3 = " "
-let opcao = " "
+const tarefas = []
 
-const mostrar = (tarefa) => {
-    if (tarefa1 === " " && tarefa2 === " " && tarefa3 === " ") {
-        return "Nenhuma tarefa cadastrada."
-    }
+let opcao
+let contador = 0
 
-    if (tarefa1 !== 0) {
-        console.log('1: ' + tarefa1)
-    }
-    if (tarefa2 !== 0) {
-        console.log('2: ' + tarefa2)
-    }
-    if (tarefa3 !== 0) {
-        console.log('3: ' + tarefa3)
+const adicionarTarefa = () => {
+    let tarefa = prompt("Digite a tarefa:")
+    tarefas[contador] = tarefa
+    contador++
+    alert("Tarefa adicionada!")
+}
+
+function listarTarefas() {
+    if (tarefas[0] === undefined) {
+        alert("Nenhuma tarefa cadastrada")
+    } else {
+        for (let i = 0; i < contador; i++) {
+            alert((i + 1) + " - " + tarefas[i])
+        }
     }
 }
 
-function cadastrar(t) {
-    if (tarefa1 !== " " && tarefa2 !== " " && tarefa3 !== " ") {
-        return "Cheio!"
+function removerTarefa() {
+    listarTarefas()
+
+    let numero = Number(prompt("Digite o número da tarefa para remover:"))
+    let novaLista = []
+    let novoContador = 0
+
+    for (let i = 0; i < contador; i++) {
+        if (i !== numero - 1) {
+            novaLista[novoContador] = tarefas[i]
+            novoContador++
+        }
     }
 
-    let t = prompt("Digite a tarefa: ")
-
-    if (t === " ") {
-        return "Erro: A tarefa não pode ficar vazia."
+    for (let i = 0; i < novoContador; i++) {
+        tarefas[i] = novaLista[i]
     }
 
-    if (tarefa1 === " ") {
-        tarefa1 = t1
-    } else if (tarefa2 === " ") {
-        tarefa2 = t2
-    } else if (tarefa3 === " ") {
-        tarefa3 = t3
-    }
-    console.log(t1)
-    console.log(t2)
-    console.log(t3)
-    console.log("Salvo!")
+    contador = novoContador
+
+    alert("Tarefa removida!")
 }
 
 do {
-    console.log("1 - Adicionar")
-    console.log("2 - Listar")
-    console.log("3 - Sair")
-    opcao = prompt("Escolha: ")
+    opcao = Number(prompt(
+        "ORGANIZADOR DE TAREFAS\n\n" +
+        "1 - Adicionar tarefa\n" +
+        "2 - Listar tarefas\n" +
+        "3 - Remover tarefa\n" +
+        "0 - Sair"
+    ))
 
-    if (opcao === "1") {
-        cadastrar(tarefa)
-    } else if (opcao === "2") {
-        mostrar(opcao)
-    } else if (opcao === "3") {
-        console.log("Saindo...")
-    } else {
-        console.log("Erro: Opção inválida.")
+    if (opcao === 1) {
+        adicionarTarefa()
+    } else if (opcao === 2) {
+        listarTarefas()
+    } else if (opcao === 3) {
+        removerTarefa()
+    } else if (opcao !== 0) {
+        alert("Opção inválida!")
     }
-} while (opcao !== "3")
 
-console.log(opcao)
+} while (opcao !== 0)
+
+alert("Sistema encerrado!")
