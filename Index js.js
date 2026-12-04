@@ -1,70 +1,57 @@
-const prompt = require("prompt-sync")()
+const prompt = require('prompt-sync')()
 
-const tarefas = []
+let tarefas = []
+let opcao = ''
 
-let opcao
-let contador = 0
-
-const adicionarTarefa = () => {
-    let tarefa = prompt("Digite uma tarefa: ")
-
-    if (tarefa !== "") {
-        tarefas[contador] = tarefa
-        contador++
-        console.log("Tarefa adicionada!")
-    }
+function adicionarTarefa() {
+    const descricao = prompt('Digite a descrição da tarefa: ')
+    const horario = prompt('Digite o horário (ex: 14:00): ')
+    tarefas.push({ descricao: descricao, horario: horario })
+    console.log('Tarefa agendada!')
 }
 
-function listarTarefas() {
-    if (contador === 0) {
-        console.log("Nenhuma tarefa cadastrada")
+const listarTarefas = () => {
+    if (tarefas.length === 0) {
+        console.log('Nenhuma tarefa agendada.')
     } else {
-        for (let i = 0; i < contador; i++) {
-            console.log((i + 1) + " - " + tarefas[i])
+        console.log('\n--- Tarefas do Dia ---')
+        let i = 0
+        while (i < tarefas.length) {
+            console.log(`${i + 1}. [${tarefas[i].horario}] ${tarefas[i].descricao}`)
+            i++
         }
     }
 }
 
-function removerTarefa() {
-    if (contador === 0) {
-        console.log("Nenhuma tarefa para remover")
-    } else {
-        listarTarefas()
-
-        let numero = Number(prompt("Número da tarefa para remover: "))
-
-        if (numero >= 1 && numero <= contador) {
-            for (let i = numero - 1; i < contador - 1; i++) {
-                tarefas[i] = tarefas[i + 1]
-            }
-
-            contador--
-            console.log("Tarefa removida!")
+const removerTarefa = () => {
+    listarTarefas()
+    if (tarefas.length > 0) {
+        const indice = Number(prompt('Digite o número da tarefa para remover: ')) - 1
+        if (indice >= 0 && indice < tarefas.length) {
+            tarefas.splice(indice, 1)
+            console.log('Tarefa removida!')
         } else {
-            console.log("Número inválido!")
+            console.log('Número inválido.')
         }
     }
 }
 
 do {
-    console.log("\nORGANIZADOR DE TAREFAS")
-    console.log("1 - Adicionar tarefa")
-    console.log("2 - Listar tarefas")
-    console.log("3 - Remover tarefa")
-    console.log("0 - Sair")
+    console.log('\n1 - Adicionar tarefa')
+    console.log('2 - Listar tarefas')
+    console.log('3 - Remover tarefa')
+    console.log('4 - Sair')
+    opcao = prompt('Escolha uma opção: ')
 
-    opcao = Number(prompt("Escolha uma opção: "))
-
-    if (opcao === 1) {
+    if (opcao === '1') {
         adicionarTarefa()
-    } else if (opcao === 2) {
+    } else if (opcao === '2') {
         listarTarefas()
-    } else if (opcao === 3) {
+    } else if (opcao === '3') {
         removerTarefa()
-    } else if (opcao !== 0) {
-        console.log("Opção inválida!")
+    } else if (opcao === '4') {
+        console.log('Encerrando o sistema...')
+    } else {
+        console.log('Opção inválida!')
     }
-
-} while (opcao !== 0)
-
-console.log("Sistema encerrado!")
+} while (opcao !== '4')
